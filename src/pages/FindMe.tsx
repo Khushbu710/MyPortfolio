@@ -35,7 +35,7 @@ const PLATFORMS: Platform[] = [
   {
     name: 'Resume',
     description: 'The formal version of this website.',
-    href: '',
+    href: 'Resume.pdf',
   }
 ]
 
