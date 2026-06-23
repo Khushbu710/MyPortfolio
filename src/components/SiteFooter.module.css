@@ -1,0 +1,68 @@
+/* ─── Footer shell ───────────────────────────────────────────────────── */
+.footer {
+  /* Generous space above so the footer feels deliberately separated */
+  margin-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+/* ─── Divider ────────────────────────────────────────────────────────── */
+.rule {
+  border-top: 1px solid var(--rule);
+  margin-bottom: 3rem;
+}
+
+/* ─── Content block — narrow, centered ──────────────────────────────── */
+/*
+  max-width keeps it feeling like a small note rather than a section.
+  Text inside is left-aligned within this centered block.
+*/
+.block {
+  max-width: 320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ─── Heading ────────────────────────────────────────────────────────── */
+.heading {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-mid);
+  line-height: 1.5;
+}
+
+/* ─── Row group ──────────────────────────────────────────────────────── */
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+/* ─── Individual status row ──────────────────────────────────────────── */
+/*
+  Label and value side-by-side.
+  Label takes fixed space; value sits after.
+  The mono font makes the spacing feel like a terminal readout.
+*/
+.row {
+  display: flex;
+  gap: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+  line-height: 1.6;
+}
+
+.label {
+  /* Fixed width creates the aligned-column effect */
+  min-width: 175px;
+  flex-shrink: 0;
+}
+
+.value {
+  color: var(--ink-muted);
+}

@@ -1,0 +1,135 @@
+/* ─── Page ───────────────────────────────────────────────────────────── */
+.page {
+  padding: 3rem 0 7rem;
+  max-width: 980px;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────── */
+.header {
+  margin-bottom: 3.5rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-mid);
+}
+
+/* ─── Platform list ──────────────────────────────────────────────────── */
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  border-top: 1px solid var(--rule);
+}
+
+.item:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ─── Platform row ───────────────────────────────────────────────────── */
+/*
+  Each row is a full-width anchor: platform name left,
+  description below it, arrow pinned to the far right.
+  Arrow shifts right on hover — the only motion on the page.
+*/
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.85rem 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+  transition: color 0.15s ease;
+}
+
+.desc {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  transition: color 0.15s ease;
+}
+
+.arrow {
+  font-size: 1rem;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+  line-height: 1;
+}
+
+/* ── Hover state ── */
+.row:hover .name {
+  color: var(--ink);
+  opacity: 0.75;
+}
+
+.row:hover .desc {
+  color: var(--ink-mid);
+}
+
+.row:hover .arrow {
+  transform: translateX(5px);
+  color: var(--ink-mid);
+}
+
+/* ─── Footer note ────────────────────────────────────────────────────── */
+/*
+  Matches the "The list keeps growing." treatment on Workbench.
+  Two short lines — centered, muted, personal.
+*/
+.footerNote {
+  margin-top: 4.5rem;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  line-height: 2;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .page {
+    padding: 2rem 0 5rem;
+  }
+
+  .row {
+    padding: 1.4rem 0;
+  }
+}

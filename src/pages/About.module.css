@@ -1,0 +1,230 @@
+/* ─── Page ───────────────────────────────────────────────────────────── */
+.page {
+  padding: 3rem 0 7rem;
+  max-width: 900px; /* slightly wider to let the header grid breathe */
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────── */
+.header {
+  margin-bottom: 4rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+/*
+  Two-column header grid:
+  Left  → English intro  (~62%)
+  Right → Japanese note  (~38%)
+
+  The asymmetry gives the intro room to breathe while keeping
+  the jp note close enough to feel connected, not isolated.
+*/
+.headerGrid {
+  display: grid;
+  grid-template-columns: 62fr 38fr;
+  gap: 0 4rem;
+  align-items: start;
+}
+
+.intro {
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--ink-mid);
+}
+
+/*
+  Japanese note — margin annotation style.
+  Left border signals "aside" without a card or box.
+  Color is --ink-muted (not --ink-faint) so it reads clearly
+  at small size without shouting.
+*/
+.jpNote {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 300;
+  line-height: 2;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+  border-left: 1px solid var(--rule);
+  padding-left: 1.5rem;
+  /* optical alignment with intro first line */
+  padding-top: 0.15rem;
+}
+
+/* ─── Section wrapper ────────────────────────────────────────────────── */
+.section {
+  padding: 2.75rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* ─── Section label ──────────────────────────────────────────────────── */
+.sectionLabel {
+  font-family: var(--font-sans);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 1.5rem;
+}
+
+/* ─── Currently block ────────────────────────────────────────────────── */
+/*
+  New hierarchy (top → bottom, dominant → quiet):
+  1. IIT Mandi          — serif, large, --ink
+  2. Mechanical Eng.    — sans, medium, --ink-mid
+  3. 2024–2028 • CGPA   — sans, small, --ink-faint
+*/
+.currently {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* ① Institution — dominant */
+.currentlyInstitution {
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+/* ② Degree — secondary */
+.currentlyDegree {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 1.4;
+}
+
+/* ③ Year + CGPA — quietest */
+.currentlyMuted {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+  line-height: 1.5;
+  margin-top: 0.1rem;
+}
+
+.dot {
+  font-size: 0.9rem;
+  opacity: 0.5;
+}
+
+/* ─── Two-column grid (interests / communities) ──────────────────────── */
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 4rem;
+  align-items: start;
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── Plain list ─────────────────────────────────────────────────────── */
+.plainList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.plainItem {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--ink-mid);
+  padding-left: 1rem;
+  position: relative;
+}
+
+.plainItem::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--rule);
+  font-size: 0.75rem;
+  top: 0.05em;
+}
+
+/* ─── Recognition ────────────────────────────────────────────────────── */
+.recognitionList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.recognitionItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.recognitionName {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--ink-mid);
+  line-height: 1.4;
+}
+
+.recognitionDetail {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+  line-height: 1.4;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 680px) {
+  .page {
+    padding: 2rem 0 5rem;
+  }
+
+  /* Header stacks: intro above, jp note below with top border */
+  .headerGrid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem 0;
+  }
+
+  .jpNote {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.5rem;
+  }
+
+  /* Interests / communities stack */
+  .twoCol {
+    grid-template-columns: 1fr;
+    gap: 2.5rem 0;
+  }
+
+  .col + .col {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--rule);
+  }
+}

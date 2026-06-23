@@ -1,0 +1,243 @@
+/* ─── Page ───────────────────────────────────────────────────────────── */
+.page {
+  padding: 4.5rem 0 7rem;
+}
+
+/* ─── Grid ───────────────────────────────────────────────────────────── */
+/*
+  Reference proportions:
+  Left col  ~42% — avatar + identity + intro + status
+  Right col ~48% — nav links
+  Gap       ~10%
+*/
+.grid {
+  display: grid;
+  grid-template-columns: 42fr 48fr;
+  gap: 0 10rem;
+  align-items: start;
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* LEFT                                                                   */
+/* ══════════════════════════════════════════════════════════════════════ */
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Avatar ─────────────────────────────────────────────────────────── */
+.avatar {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: #e0d9d1;
+  flex-shrink: 0;
+  margin-bottom: 2.25rem;
+}
+
+/* ── Name ───────────────────────────────────────────────────────────── */
+/*
+  In the reference the name is the dominant visual element —
+  very large, generous line-height, serif, near-black.
+  Two lines: "Khushbu" / "Sharma"
+*/
+.name {
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 5.5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+/* ── Subtitle ───────────────────────────────────────────────────────── */
+/*
+  Reference: medium weight, clearly readable, darker than intro —
+  acts as a tagline sitting just under the name.
+*/
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+  margin-bottom: 1.5rem;
+}
+
+/* ── Intro paragraph ────────────────────────────────────────────────── */
+/*
+  Clearly lighter than subtitle — grey, light weight.
+*/
+.intro {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-muted);
+  max-width: 44ch;
+  margin-bottom: 0.6rem;
+}
+
+.introSecondary {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-muted);
+  max-width: 44ch;
+  margin-bottom: 2.5rem;
+}
+
+/* ── Status list ────────────────────────────────────────────────────── */
+/*
+  Reference layout per item:
+    • LABEL:        ← bullet + uppercase bold label on its own line
+      Value text    ← value indented on the line below
+  
+  Items are spaced apart generously (~1.5rem between groups).
+*/
+.statusList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.statusItem {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* The bullet • */
+.statusBullet {
+  color: var(--ink);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  margin-right: 0.55rem;
+  flex-shrink: 0;
+  padding-top: 0.03em;
+}
+
+.statusBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.statusLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.statusValue {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 1.5;
+}
+
+/* "Enter My Headphones" link — underlined as in reference */
+.statusLink {
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--ink-mid);
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* RIGHT                                                                  */
+/* ══════════════════════════════════════════════════════════════════════ */
+/*
+  Reference: right column starts at roughly the same vertical position
+  as the name (mid-way down relative to the avatar).
+  We achieve this with padding-top equal to avatar height + gap.
+*/
+.right {
+  padding-top: calc(260px + 2.25rem);
+}
+
+.navList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hairline dividers between items only — not above first */
+.navRow + .navRow {
+  border-top: 1px solid var(--rule);
+}
+
+.navItem {
+  display: block;
+  padding: 1.75rem 0;
+  text-decoration: none;
+}
+
+/* First item has no top padding overhead */
+.navRow:first-child .navItem {
+  padding-top: 0;
+}
+
+.navTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+  display: block;
+  margin-bottom: 0.45rem;
+}
+
+.navDesc {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.5;
+  display: block;
+}
+
+/* ══════════════════════════════════════════════════════════════════════ */
+/* RESPONSIVE                                                             */
+/* ══════════════════════════════════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .page {
+    padding: 3rem 0 5rem;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem 0;
+  }
+
+  .avatar {
+    width: 200px;
+    height: 200px;
+    margin-bottom: 2rem;
+  }
+
+  .right {
+    padding-top: 0;
+  }
+
+  .navRow:first-child .navItem {
+    padding-top: 1.75rem;
+  }
+
+  .navRow:first-child {
+    border-top: 1px solid var(--rule);
+  }
+
+  .navRow:last-child {
+    border-bottom: 1px solid var(--rule);
+  }
+}

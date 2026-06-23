@@ -1,0 +1,372 @@
+/* ─── Page ───────────────────────────────────────────────────────────── */
+.page {
+  padding: 3rem 0 7rem;
+  max-width: 980px; /* wider — was 860px */
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────── */
+.header {
+  margin-bottom: 3.5rem;
+}
+
+.title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 1.1rem;
+}
+
+.subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.975rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink-mid);
+  max-width: 52ch;
+  margin-bottom: 0.6rem;
+}
+
+.count {
+  font-size: 0.78rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+  letter-spacing: 0.02em;
+}
+
+/* ─── Filter bar ─────────────────────────────────────────────────────── */
+.filterBar {
+  margin-bottom: 3rem;
+}
+
+.filterWrap {
+  position: relative;
+  display: inline-block;
+}
+
+.filterTrigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 0 0.2rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  border-bottom: 1px solid var(--rule);
+}
+
+.filterTrigger:hover {
+  color: var(--ink);
+}
+
+.filterArrow {
+  font-size: 0.65rem;
+  display: inline-block;
+  opacity: 0.6;
+}
+
+.filterArrowOpen {
+  transform: rotate(180deg);
+}
+
+.filterMenu {
+  position: absolute;
+  top: calc(100% + 0.75rem);
+  left: 0;
+  z-index: 10;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  min-width: 175px;
+  padding: 0.35rem 0;
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--ink-mid);
+  cursor: pointer;
+  user-select: none;
+}
+
+.filterOption:hover {
+  color: var(--ink);
+}
+
+.filterOptionActive {
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.filterCheck {
+  width: 0.75rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.filterClear {
+  margin-top: 0.2rem;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-faint);
+  font-size: 0.73rem;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Project list ───────────────────────────────────────────────────── */
+.list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.listItem {
+  border-top: 1px solid var(--rule);
+}
+
+.listItem:last-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ─── Project row ────────────────────────────────────────────────────── */
+.row {
+  list-style: none;
+}
+
+.rowHeader {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 1.85rem 0;
+  text-align: left;
+}
+
+.rowHeader:hover .rowName {
+  opacity: 0.65;
+}
+
+.rowMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+/* Title — bumped ~12% from 1.5rem max */
+.rowName {
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.rowTagline {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+/* Tags: text-only, dot-separated, muted — no borders, no pills */
+.rowTags {
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  margin-top: 0.15rem;
+}
+
+/* ── Arrow indicator ─────────────────────────────────────────────────── */
+.arrow {
+  font-size: 0.9rem;
+  color: var(--ink-faint);
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  display: inline-block;
+  transform: rotate(180deg); /* ↓ collapsed */
+  line-height: 1;
+}
+
+.arrowOpen {
+  transform: rotate(0deg);   /* ↑ expanded */
+  color: var(--ink-mid);
+}
+
+/* ─── Expanded panel ─────────────────────────────────────────────────── */
+/*
+  Subtle left border gives a visual cue that content is expanded
+  without creating a card or box.
+*/
+.panel {
+  border-top: 1px solid var(--rule);
+}
+
+.panelInner {
+  border-left: 1px solid var(--rule);
+  padding: 2rem 0 2.5rem 2rem;
+}
+
+/* Three-column grid — 55 / 25 / 20 */
+.panelGrid {
+  display: grid;
+  grid-template-columns: 55fr 25fr 20fr;
+  gap: 0 3rem;
+  margin-bottom: 2rem;
+}
+
+.panelSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.panelLabel {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.panelText {
+  font-size: 0.875rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--ink-mid);
+}
+
+/* Tech stack — visually receded, secondary */
+.stackList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stackItem {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--ink-mid);
+  line-height: 1.55;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* Links — typographic, serif, underline only on hover */
+.panelLink {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule);
+}
+
+.panelLink:hover {
+  text-decoration-color: var(--ink);
+}
+
+.panelMuted {
+  font-size: 0.8rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+}
+
+/* ── Prev / Next nav — always visible ───────────────────────────────── */
+.panelNav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.panelNavBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-mid);
+  padding: 0;
+}
+
+.panelNavBtn:hover:not(:disabled) {
+  color: var(--ink);
+}
+
+.panelNavBtn:disabled {
+  color: var(--ink-faint);
+  cursor: default;
+  opacity: 0.45;
+}
+
+.panelNavBtnRight {
+  text-align: right;
+}
+
+/* ─── Empty state ────────────────────────────────────────────────────── */
+.empty {
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+  padding: 3rem 0;
+}
+
+/* ─── Footer note ────────────────────────────────────────────────────── */
+.footerNote {
+  margin-top: 4.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 300;
+  color: var(--ink-faint);
+  letter-spacing: 0.08em;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 700px) {
+  .page {
+    padding: 2rem 0 5rem;
+  }
+
+  .panelGrid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem 0;
+  }
+
+  .panelInner {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .rowHeader {
+    padding: 1.4rem 0;
+  }
+}
